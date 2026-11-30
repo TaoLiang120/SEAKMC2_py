@@ -149,7 +149,7 @@ def data_find_saddlepoints(istep, thissett, seakmcdata, DefectBank_list, thisSup
                     if len(errorlog) > 0: LogWriter.write_data(errorlog)
 
                     dynmatAV = None
-                    if SNC or CalPref:
+                    if preSPS.need_dynmatAV(thissett, thisprecursor, SNC, CalPref, Precursor=True):
                         SNC, CalPref, dynmatAV = preSPS.get_thisSNC4spsearch(idpre, thissett, thisprecursor,
                                                                              SNC, CalPref, object_dict, thiscolor, istep)
                     Recycle = True
@@ -199,7 +199,7 @@ def data_find_saddlepoints(istep, thissett, seakmcdata, DefectBank_list, thisSup
                                                                     insituGSPS=True)
                 if len(errorlog) > 0: LogWriter.write_data(errorlog)
                 dynmatAV = None
-                if SNC or CalPref:
+                if preSPS.need_dynmatAV(thissett, thisAV, SNC, CalPref):
                     SNC, CalPref, dynmatAV = preSPS.get_thisSNC4spsearch(idav, thissett, thisAV,
                                                                          SNC, CalPref, object_dict, thiscolor, istep)
                 Recycle = False
@@ -228,7 +228,7 @@ def data_find_saddlepoints(istep, thissett, seakmcdata, DefectBank_list, thisSup
                 if len(errorlog) > 0: LogWriter.write_data(errorlog)
 
                 dynmatAV = None
-                if SNC or CalPref:
+                if preSPS.need_dynmatAV(thissett, thisAV, SNC, CalPref):
                     SNC, CalPref, dynmatAV = preSPS.get_thisSNC4spsearch(idav, thissett, thisAV,
                                                                          SNC, CalPref, object_dict, thiscolor, istep)
                 Recycle = True

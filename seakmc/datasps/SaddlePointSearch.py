@@ -77,13 +77,17 @@ def saddlepoint_search(thiscolor, istep, thissett, idav, thisAV, local_coords, t
             thisspsearch.dimer_finalize()
 
             if not Precursor:
-                if CalPref and thisspsearch.ISVALID:
+                # OutDynMat: SP and FI dynamic matrices are output whenever the AV dynamic matrix is available
+                OutDM = thissett.dynamic_matrix["OutDynMat"] and dynmatAV is not None
+                if (CalPref or OutDM) and thisspsearch.ISVALID:
                     toDel = thisspsearch.is_to_be_delete()
                     if not toDel:
-                        thisspsearch.calculate_prefactor()
-                        if thissett.dynamic_matrix["OutDynMat"]:
-                            if not Precursor:
-                                thisspsearch.calculate_dynamic_matrix(config="FI")
+                        if CalPref:
+                            thisspsearch.calculate_prefactor()
+                        else:
+                            thisspsearch.calculate_dynamic_matrix(config="SP")
+                        if OutDM:
+                            thisspsearch.calculate_dynamic_matrix(config="FI")
             thisspsearch.dimer_finish()
 
         if thisspsearch.ISVALID:
